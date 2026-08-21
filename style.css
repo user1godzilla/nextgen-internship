@@ -1,0 +1,296 @@
+/* 1. Basic Setup (Reset) */
+* {
+    margin: 0;
+    padding: 0;
+    box-box-sizing: border-box;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+/* 2. Corrected Navigation Bar Design */
+nav {
+    background-color: #003366;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    position: relative; /* ड्रॉपडाउन को सही जगह पर रोकने के लिए */
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center; /* सभी लिंक्स को ऊपर-नीचे से बराबर रखने के लिए */
+    gap: 25px;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul li {
+    position: relative; /* हर लिस्ट आइटम के अंदर ड्रॉपडाउन फिक्स रहेगा */
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: #ffcc00;
+}
+
+/* --- GDCA Style Dropdown CSS (Fixed) --- */
+.dropdown-content {
+    display: none; /* शुरू में पूरी तरह छुपा रहेगा */
+    position: absolute;
+    background-color: #ffffff;
+    min-width: 200px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    z-index: 1000;
+    top: 100%; /* ठीक बटन के नीचे खुलेगा */
+    left: 0;
+    list-style: none;
+    padding: 5px 0;
+    margin: 10px 0 0 0;
+}
+
+.dropdown-content li {
+    width: 100%;
+    padding: 0;
+}
+
+.dropdown-content li a {
+    color: #003366 !important; /* टेक्स्ट का कलर डार्क ब्लू */
+    padding: 12px 20px;
+    text-decoration: none;
+    display: block;
+    font-size: 0.95rem;
+    font-weight: normal;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-content li:last-child a {
+    border-bottom: none;
+}
+
+.dropdown-content li a:hover {
+    background-color: #f4f7f6;
+    color: #cc0000 !important; /* माउस ले जाने पर टेक्स्ट लाल होगा */
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* 3. Notice Board & Animation */
+.notice-board {
+    background-color: #cc0000;
+    color: white;
+    padding: 10px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.notice-board p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollText 15s linear infinite;
+}
+
+@keyframes scrollText {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* 4. Single Permanent Photo Design */
+.hero-banner {
+    /* यहाँ एक स्थाई प्रीमियम एजुकेशन फोटो सेट कर दी गई है */
+    background: linear-gradient(rgba(0, 31, 63, 0.75), rgba(0, 51, 102, 0.85)), 
+                url('https://unsplash.com') center/cover no-repeat;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    box-shadow: inset 0 0 100px rgba(0,0,0,0.2);
+}
+
+/* --- आपका पुराना सुंदर बड़ा पीला बटन --- */
+.apply-btn {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    background-color: #ffcc00; /* चमकीला पीला रंग */
+    color: #003366; /* गहरा नीला टेक्स्ट */
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.apply-btn:hover {
+    background-color: white;
+    color: #003366;
+    transform: scale(1.05); /* माउस ले जाने पर थोड़ा बड़ा होना */
+}
+
+/* 5. Internships Section (Cards) */
+.internships-section {
+    padding: 50px 40px;
+    background-color: #f4f7f6;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    color: #003366;
+    margin-bottom: 40px;
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.intern-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.intern-card:hover {
+    transform: translateY(-10px);
+}
+
+.credit-badge {
+    background-color: #e6f2ff;
+    color: #0055cc;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.intern-card h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.intern-card p {
+    font-size: 0.9rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.apply-btn-small {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: #003366;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+}
+
+.apply-btn-small:hover {
+    background-color: #ffcc00;
+    color: #003366;
+    font-weight: bold;
+}
+
+/* 6. NEP Guidelines Section */
+.guidelines-section {
+    padding: 50px 40px;
+    background-color: #ffffff;
+}
+
+.guidelines-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.guide-box {
+    background-color: #f9f9f9;
+    border-left: 5px solid #003366;
+    padding: 20px;
+    width: 320px;
+    border-radius: 5px;
+}
+
+.guide-box h3 {
+    color: #cc0000;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.guide-box ul {
+    list-style-type: disc;
+    margin-left: 20px;
+}
+
+.guide-box ul li {
+    margin-bottom: 10px;
+    color: #444;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+/* Course Badge Color (Green) */
+.course-badge {
+    background-color: #e6ffe6;
+    color: #008000;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+/* 10. Floating WhatsApp Button */
+.whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: transform 0.3s;
+}
+
+.whatsapp-btn:hover {
+    transform: scale(1.1);
+}
+/* --- UGC Approved Seal Styling --- */
+.ugc-verified {
+    display: block;        /* टेक्स्ट को नई लाइन में लाने के लिए */
+    font-size: 1rem;       /* अक्षरों का आकार छोटा करने के लिए */
+    color: #008000;        /* गहरा हरा रंग */
+    margin-top: 8px;       /* ऊपर से थोड़ा गैप देने के लिए */
+    font-weight: bold;     /* अक्षरों को मोटा करने के लिए */
+    letter-spacing: 0.5px; /* अक्षरों के बीच की दूरी */
+}

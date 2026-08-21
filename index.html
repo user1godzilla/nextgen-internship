@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="hi">
+    <!-- सोशल मीडिया आइकॉन्स के लिए Font Awesome लाइब्रेरी लिंक -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NextGen Internship - NEP Compliant</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- बटन्स को वर्किंग बनाने के लिए छोटी सी CSS स्टाइल -->
+    <style>
+        html {
+            scroll-behavior: smooth; /* इससे क्लिक करने पर स्मूथ स्क्रॉल होगा */
+        }
+        .form-section {
+            padding: 50px 40px;
+            background-color: #f4f7f6;
+            text-align: center;
+        }
+        .apply-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #003366;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background-color: #ffcc00;
+            color: #003366;
+        }
+    </style>
+</head>
+<body>
+
+        <!-- अपडेटेड नेविगेशन बार (नये विकल्पों के साथ) -->
+    <nav>
+        <div class="logo" style="display: flex; align-items: center; gap: 10px;">
+            <h2>NextGen Internship</h2>
+            <span style="background-color: #ffcc00; color: #003366; padding: 3px 8px; font-size: 0.75rem; font-weight: bold; border-radius: 3px; text-transform: uppercase; letter-spacing: 1px;">UGC Approved Portal</span>
+        </div>
+        <ul>
+            <li><a href="index.html" style="color: white; text-decoration: none;">Home</a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="dropbtn">Online Application ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="#apply-now">UG Admission</a></li>
+                </ul>
+            </li>
+
+            <li onclick="window.location.href='guidelines.html'" style="color: white; cursor: pointer; font-weight: bold;">NEP Guidelines</li>
+            
+            <!-- नए जोड़े गए विकल्प -->
+            <li><a href="#" style="color: white; text-decoration: none;">Student Activities</a></li>
+            <li><a href="#" style="color: white; text-decoration: none;">Gallery</a></li>
+            <li><a href="#footer-contact" style="color: white; text-decoration: none;">Contact Us</a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="dropbtn" style="background-color: #ffcc00; color: #003366; padding: 8px 15px; border-radius: 4px;">Login ▾</a>
+                <ul class="dropdown-content">
+                    <li><a href="student-login.html">Student Login</a></li>
+                    <li><a href="#">College Login</a></li>
+                    <li><a href="admin.html">Admin Login</a></li> 
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+
+  <!-- 3. नोटिस बोर्ड -->
+    <div class="notice-board">
+        <p>📌 NEP 2020 Update: New 4-Credit Internships Available! Apply before 30th September.</p>
+    </div>
+   
+        <!-- इंटरनेट की 100% पक्का काम करने वाली परमानेंट फोटो -->
+    <section class="hero-banner" style="background: linear-gradient(rgba(0, 31, 63, 0.75), rgba(0, 51, 102, 0.85)), url('https://unsplash.com') center/cover no-repeat; height: 420px; display: flex; align-items: center; justify-content: center; text-align: center; color: white;">
+        <div class="banner-content">
+            <h1 style="font-size: 3rem; margin-bottom: 10px;">Learn, Work & Earn Credits</h1>
+            <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px;">
+                <button class="apply-btn" type="button" onclick="document.getElementById('apply-now').scrollIntoView({behavior: 'smooth'})">Apply Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. B.A, B.Sc, B.Com कोर्सेज (Price Tag के साथ) -->
+    <section class="internships-section">
+        <!-- यह आपके कोर्सेज के ऊपर UGC Approved का हरा टिक मार्क और टेक्स्ट दिखाएगा -->
+<h2 class="section-title">
+    Academic Courses 
+    <span class="ugc-verified">✔ Verified & Approved under UGC NEP Regulations</span>
+</h2>
+
+        <div class="cards-container">
+            
+            <!-- कोर्स 1: B.Sc -->
+            <div class="intern-card">
+                <span class="course-badge" style="background-color: #e6f2ff; color: #0055cc;">B.Sc Related | 4 Weeks</span>
+                <h3>Data Analysis & Lab Research</h3>
+                <p><strong>Focus:</strong> Statistical Tools & Methodology</p>
+                <p>Perfect for Science students to master data computation, Excel graphics, and laboratory safety standards.</p>
+                <!-- यहाँ नया प्राइस टैग जोड़ा गया है -->
+                <p style="font-size: 1.25rem; font-weight: bold; color: #008000; margin: 15px 0 5px 0;">₹5,999 /-</p>
+                <button class="apply-btn-small" onclick="selectInternship('Data Analysis & Lab Research (B.Sc)')">Enquiry</button>
+            </div>
+
+            <!-- कोर्स 2: B.Com -->
+            <div class="intern-card">
+                <span class="course-badge" style="background-color: #e6ffe6; color: #008000;">B.Com Related | 4 Weeks</span>
+                <h3>Corporate Accounting & GST</h3>
+                <p><strong>Focus:</strong> Tally Prime & Taxation</p>
+                <p>Designed for Commerce students to learn real-world balance sheets, financial auditing, and GST filing.</p>
+                <!-- यहाँ नया प्राइस टैग जोड़ा गया है -->
+                <p style="font-size: 1.25rem; font-weight: bold; color: #008000; margin: 15px 0 5px 0;">₹5,499 /-</p>
+                <button class="apply-btn-small" onclick="selectInternship('Corporate Accounting & GST (B.Com)')">Enquiry</button>
+            </div>
+
+            <!-- कोर्स 3: B.A -->
+            <div class="intern-card">
+                <span class="course-badge" style="background-color: #ffe6e6; color: #cc0000;">B.A Related | 2 Weeks</span>
+                <h3>Content Writing & Digital Media</h3>
+                <p><strong>Focus:</strong> SEO & Creative Writing</p>
+                <p>Ideal for Arts students to develop professional writing, communication skills, and blogging techniques.</p>
+                <!-- यहाँ नया प्राइस टैग जोड़ा गया है -->
+                <p style="font-size: 1.25rem; font-weight: bold; color: #008000; margin: 15px 0 5px 0;">₹5,999 /-</p>
+                <button class="apply-btn-small" onclick="selectInternship('Content Writing & Digital Media (B.A)')">Enquiry</button>
+        </div>
+    </section>
+
+
+                      <!-- इस पूरे हिस्से को <section> से लेकर </section> तक डिलीट कर दें -->
+<section class="guidelines-section" id="guidelines" style="padding: 50px 20px; background-color: #ffffff;">
+    <h2 class="section-title" style="text-align: center; color: #003366; font-size: 2.2rem; margin-bottom: 10px;">National Education Policy (NEP 2020)</h2>
+    <p style="text-align: center; color: #555; font-size: 1.1rem; margin-bottom: 30px; font-weight: bold;">Complete Official Guidelines & Documentation</p>
+    
+      </div>
+</section>
+    <!-- रजिस्ट्रेशन नंबर कॉलम के साथ नया इंक्वायरी फॉर्म -->
+<form class="apply-form" onsubmit="saveApplication(event)">
+    <div class="form-group">
+        <label>Your Name:</label>
+        <input type="text" id="form-name" placeholder="अपना नाम लिखें" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Your Email:</label>
+        <input type="email" id="form-email" placeholder="अपनी ईमेल आईडी लिखें" required>
+    </div>
+
+    <!-- नया जोड़ा गया रजिस्ट्रेशन नंबर कॉलम -->
+    <div class="form-group">
+        <label>Registration Number:</label>
+        <input type="text" id="form-reg-no" placeholder="अपनी पंजीकरण संख्या (Registration No.) दर्ज करें" required>
+    </div>
+    
+    <div class="form-group">
+        <label>Select Internship / Course:</label>
+        <select id="internship-dropdown" required>
+            <option value="Data Analysis & Lab Research (B.Sc)">Data Analysis & Lab Research (B.Sc)</option>
+            <option value="Corporate Accounting & GST (B.Com)">Corporate Accounting & GST (B.Com)</option>
+            <option value="Content Writing & Digital Media (B.A)">Content Writing & Digital Media (B.A)</option>
+        </select>
+    </div>
+    
+    <button type="submit" class="submit-btn">Enquiry</button>
+</form>
+
+<!-- डेटा सेव करने की अपडेटेड स्क्रिप्ट -->
+<script>
+function saveApplication(event) {
+    event.preventDefault(); // पेज रिफ्रेश रोकें
+
+    // फॉर्म से सभी इनपुट डेटा निकालना
+    var name = document.getElementById('form-name').value;
+    var email = document.getElementById('form-email').value;
+    var regNo = document.getElementById('form-reg-no').value; // रजिस्ट्रेशन नंबर लिया गया
+    var course = document.getElementById('internship-dropdown').value;
+
+    // पुराने सेव डेटा को लाना या नया एरे बनाना
+    var applications = JSON.parse(localStorage.getItem('studentApps')) || [];
+
+    // नया छात्र डेटा जोड़ना (रजिस्ट्रेशन नंबर के साथ)
+    applications.push({
+        name: name,
+        email: email,
+        regNo: regNo, // यहाँ डेटा ऑब्जेक्ट में सेव हो रहा है
+        course: course,
+        status: 'Pending'
+    });
+
+    // कंप्यूटर की लोकल मेमोरी में सेव करना
+    localStorage.setItem('studentApps', JSON.stringify(applications));
+
+    alert("बधाई हो! आपकी इंक्वायरी सफलतापूर्वक सबमिट हो गई है।");
+    
+    // फॉर्म को खाली (Clear) करना
+    document.getElementById('form-name').value = '';
+    document.getElementById('form-email').value = '';
+    document.getElementById('form-reg-no').value = '';
+}
+</script>
+
+
+<!-- डेटा सेव करने की स्क्रिप्ट -->
+<script>
+function saveApplication(event) {
+    event.preventDefault(); // पेज रिफ्रेश रोकें
+
+    // फॉर्म से डेटा निकालना
+    var name = document.getElementById('form-name').value;
+    var email = document.getElementById('form-email').value;
+    var course = document.getElementById('internship-dropdown').value;
+
+    // पुराने सेव डेटा को लाना या नया एरे बनाना
+    var applications = JSON.parse(localStorage.getItem('studentApps')) || [];
+
+    // नया छात्र जोड़ना
+    applications.push({
+        name: name,
+        email: email,
+        course: course,
+        status: 'Pending'
+    });
+
+    // कंप्यूटर की मेमोरी में सेव करना
+    localStorage.setItem('studentApps', JSON.stringify(applications));
+
+    alert("बधाई हो! आपका आवेदन सफलतापूर्वक सबमिट हो गया है।");
+    
+    // फॉर्म साफ़ करना
+    document.getElementById('form-name').value = '';
+    document.getElementById('form-email').value = '';
+}
+</script>
+
+                      <!-- 9. 100% ऑफलाइन वर्किंग एडवांस फुटर -->
+    <footer id="footer-contact" style="background-color: #001a33; color: white; padding: 40px 20px; font-family: Arial, sans-serif;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; text-align: left;">
+            
+            <!-- पहला कॉलम: संपर्क और सोशल मीडिया इमोजी लोगो -->
+            <div style="flex: 1; min-width: 250px;">
+                <h3 style="color: #ffcc00; margin-bottom: 15px; font-size: 1.2rem; border-bottom: 2px solid #ffcc00; padding-bottom: 5px; width: fit-content;">Contact Details</h3>
+                <p style="margin: 8px 0; font-size: 0.95rem;">📧 Email: info@nextgeninternship.com</p>
+                <p style="margin: 8px 0; font-size: 0.95rem;">📞 Phone: +91 12345 67890</p>
+                
+                <h4 style="color: white; margin-top: 25px; margin-bottom: 15px;">Connect With Us:</h4>
+                <!-- बिना इंटरनेट के काम करने वाले सुंदर गोल इमोजी बटन्स -->
+                <div style="display: flex; gap: 15px; align-items: center;">
+                    <!-- व्हाट्सएप लोगो -->
+                    <a href="https://wa.me" target="_blank" title="WhatsApp" style="background-color: #25d366; width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.2); overflow: hidden;">
+    <!-- यहाँ src में आपके PC की 'whatsapp-logo.png' फोटो का नाम डाला गया है -->
+    <img src="whatsapp-logo.png" alt="💬" style="width: 25px; height: 25px; object-fit: contain;">
+</a>                    <!-- इंस्टाग्राम लोगो -->
+                    <a href="https://instagram.com" target="_blank" title="Instagram" style="background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); width: 45px; height: 45px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none; font-size: 1.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.2);">
+                        📸
+                    </a>
+                </div>
+            </div>
+
+            <!-- दूसरा कॉलम: ऑफलाइन मैप बॉक्स जो बिना नेट के भी सुंदर दिखेगा -->
+            <div style="flex: 1; min-width: 300px;">
+                <h3 style="color: #ffcc00; margin-bottom: 15px; font-size: 1.2rem; border-bottom: 2px solid #ffcc00; padding-bottom: 5px; width: fit-content;">Our Location Map</h3>
+                <div style="background-color: #002b5c; border: 2px dashed #ffcc00; height: 160px; border-radius: 6px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; box-sizing: border-box; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+                    <span style="font-size: 2rem; margin-bottom: 5px;">📍</span>
+                    <strong style="color: #ffcc00; font-size: 1rem;">Main University Campus</strong>
+                    <p style="margin: 5px 0 0 0; font-size: 0.85rem; color: #ddd;">Patna, Bihar, India - 800001</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- फुटर की निचली डिस्क्लेमर पट्टी -->
+        <div style="max-width: 1200px; margin: 30px auto 0 auto; padding-top: 20px; border-top: 1px solid #002b5c; text-align: center; font-size: 0.85rem; color: #aaa;">
+            <p style="margin-bottom: 10px;">Disclaimer: This portal strictly adheres to the UGC Guidelines for Higher Education Institutions (NEP 2020 Compliance). All internship metrics and course credit mapping are aligned with the National Higher Education Qualifications Framework (NHEQF).</p>
+            <p style="margin: 0; color: #fff;">© 2026 NextGen Internship. All Rights Reserved. | Designed with Notepad & CSS</p>
+        </div>
+    </footer>
+
+
+    <!-- 10. फ्लोटिंग व्हाट्सएप बटन -->
+    <a href="https://wa.me" class="whatsapp-btn" target="_blank">
+        <span style="color: white; font-size: 24px; font-weight: bold;">💬</span>
+    </a>
+
+    <!-- जावास्क्रिप्ट: इससे कार्ड के बटन पर क्लिक करते ही ड्रॉपडाउन में वो इंटर्नशिप खुद चुन ली जाएगी -->
+    <script>
+        function selectInternship(name) {
+            document.getElementById('internship-dropdown').value = name;
+            location.href = '#apply-now';
+        }
+    </script>
+
+</body>
+</html>

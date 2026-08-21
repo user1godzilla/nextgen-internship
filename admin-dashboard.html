@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - NextGen Internship</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background-color: #f4f7f6;
+        }
+        /* ऊपर की हेडर पट्टी */
+        .header {
+            background-color: #003366;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .clear-btn {
+            background-color: #ff9900;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+        }
+        .clear-btn:hover {
+            background-color: #e68a00;
+        }
+        .logout-btn {
+            background-color: #cc0000;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .logout-btn:hover {
+            background-color: #990000;
+        }
+        /* मुख्य कंटेंट एरिया */
+        .container {
+            padding: 40px;
+        }
+        .welcome-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        /* डेटा टेबल की स्टाइल */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #003366;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .status-badge {
+            background-color: #ffcc00;
+            color: #003366;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- डैशबोर्ड का हेडर -->
+    <div class="header">
+        <h2>NextGen Admin Panel</h2>
+        <div class="header-buttons">
+            <button class="clear-btn" onclick="clearData()">Clear All Records 🗑</button>
+            <a href="admin.html" class="logout-btn">Log Out ⏻</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="welcome-card">
+            <h3>स्वागत है, एडमिन! 👋</h3>
+            <p>यहाँ आप अपनी वेबसाइट पर आने वाले सभी छात्रों के आवेदनों (Applications) की सूची लाइव देख सकते हैं।</p>
+        </div>
+
+        <!-- आवेदनों की लाइव टेबल (रजिस्ट्रेशन नंबर कॉलम के साथ) -->
+        <h2>Received Applications</h2>
+        <br>
+        <table>
+            <thead>
+                <tr>
+                    <th>S.No.</th>
+                    <th>Student Name</th>
+                    <th>Registration No.</th> <!-- नया हेडर जोड़ा गया -->
+                    <th>Email Address</th>
+                    <th>Selected Internship / Course</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="table-body">
+                <!-- जावास्क्रिप्ट यहाँ अपने आप लोकल स्टोरेज से डेटा लाकर भरेगी -->
+            </tbody>
+        </table>
+    </div>
+
+    <!-- लोकल मेमोरी से डेटा लाकर टेबल में दिखाने की स्क्रिप्ट -->
+    <script>
+        function loadApplications() {
+            var tbody = document.getElementById('table-body');
+            var applications = JSON.parse(localStorage.getItem('studentApps')) || [];
+
+            // अगर कोई डेटा न हो
+            if(applications.length === 0) {
+                tbody.innerHTML = "<tr><td colspan='6' style='text-align:center; color:#888; padding:20px;'>अभी तक कोई आवेदन प्राप्त नहीं हुआ है। मुख्य पेज पर फॉर्म भरकर टेस्ट करें।</td></tr>";
+                return;
+            }
+
+            tbody.innerHTML = "";
+
+            // लूप चलाकर हर छात्र का डेटा टेबल में जोड़ना (रजिस्ट्रेशन नंबर कॉलम के साथ)
+            applications.forEach(function(app, index) {
+                var row = `<tr>
+                    <td>${index + 1}</td>
+                    <td>${app.name}</td>
+                    <td><strong style="color: #003366;">${app.regNo || 'N/A'}</strong></td> <!-- छात्र का रजिस्ट्रेशन नंबर -->
+                    <td>${app.email}</td>
+                    <td>${app.course}</td>
+                    <td><span class="status-badge">${app.status || 'Pending'}</span></td>
+                </tr>`;
+                tbody.innerHTML += row;
+            });
+        }
+
+        // डेटा डिलीट करने का फंक्शन
+        function clearData() {
+            if(confirm("क्या आप वाकई सभी छात्रों का डेटा डिलीट करना चाहते हैं?")) {
+                localStorage.removeItem('studentApps');
+                loadApplications(); 
+            }
+        }
+
+        // पेज लोड होते ही डेटा दिखाना
+        window.onload = loadApplications;
+    </script>
+
+</body>
+</html>
