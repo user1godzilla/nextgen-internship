@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEP 2020 Official PDF Guidelines - NextGen Internship</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+        .header-panel {
+            background-color: #003366;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            width: 100%;
+            max-width: 1000px;
+            box-sizing: border-box;
+        }
+        .header-panel h2 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 6px solid #003366;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        /* PDF देखने वाले फ्रेम की स्टाइल */
+        .pdf-viewer {
+            width: 100%;
+            height: 650px; /* आपके ब्राउज़र स्क्रीन के हिसाब से परफेक्ट ऊंचाई */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        .back-btn {
+            display: inline-block;
+            background-color: #003366;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            width: fit-content;
+        }
+        .back-btn:hover {
+            background-color: #ffcc00;
+            color: #003366;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-panel">
+        <h2>National Education Policy (NEP 2020)</h2>
+        <p style="color: #ffcc00; margin: 5px 0 0 0; font-weight: bold;">View Official UGC Guidelines PDF</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- यह टैग आपकी PDF को सीधे पेज के अंदर लाइव खोल देगा -->
+        <embed class="pdf-viewer" src="nep-guidelines.pdf" type="application/pdf">
+
+        <center>
+            <!-- वापस मुख्य वेबसाइट पर जाने का बटन -->
+            <button class="back-btn" onclick="window.location.href='index.html'">← Back to Main Website</button>
+        </center>
+    </div>
+
+</body>
+</html>

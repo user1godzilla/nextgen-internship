@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login - NextGen Internship</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .login-container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            border-top: 5px solid #003366;
+        }
+        .login-container h2 {
+            text-align: center;
+            color: #003366;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #003366;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .login-btn:hover {
+            background-color: #ffcc00;
+            color: #003366;
+        }
+        .register-link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.9rem;
+        }
+        .register-link a {
+            color: #cc0000;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #003366;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        .back-home:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-container">
+        <h2>Student Login</h2>
+        
+        <!-- लॉगिन फॉर्म का कोड -->
+        <form onsubmit="handleStudentLogin(event)">
+            <div class="form-group">
+                <label>Email Address (ईमेल):</label>
+                <input type="email" id="studentEmail" placeholder="अपनी रजिस्टर्ड ईमेल डालें" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Password (पासवर्ड):</label>
+                <input type="password" id="studentPass" placeholder="अपना पासवर्ड डालें" required>
+            </div>
+            
+            <button type="submit" class="login-btn">Login</button>
+        </form>
+
+        <a href="index.html" class="back-home">← Back to Website</a>
+    </div>
+
+    <!-- छात्र लॉगिन चेक करने के लिए जावास्क्रिप्ट -->
+    <script>
+        function handleStudentLogin(event) {
+            event.preventDefault(); // पेज को रिफ्रेश होने से रोकना
+            
+            var email = document.getElementById('studentEmail').value;
+            var pass = document.getElementById('studentPass').value;
+
+            // सैंपल टेस्टिंग के लिए लॉगिन क्रेडेंशियल
+            if(email === "student@example.com" && pass === "student123") {
+                alert("लॉगिन सफल! छात्र पोर्टल में आपका स्वागत है।");
+                window.location.href = "index.html"; // सफल लॉगिन पर होम पेज पर भेजना
+            } else {
+                alert("गलत ईमेल या पासवर्ड! कृपया दोबारा जांचें। (टेस्टिंग के लिए student@example.com और student123 का उपयोग करें)");
+            }
+        }
+    </script>
+
+</body>
+</html>
